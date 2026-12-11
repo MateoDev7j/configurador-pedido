@@ -1,12 +1,10 @@
 // Ejemplo de objeto que recibe desde main.js:
 // resumen = { totalUnidades: 2, importeTotal: 110, envioGratis: true }
 
-import { createElement } from "react";
-
 export function crearOrderSummary(productos , onVaciarCarrito) {
   const panel = document.createElement("div");
   panel.className = "order-summary";
-  for(producto of productos){
+  for(let producto of productos){
     const divProducto = document.createElement("div");
     const nombreArticulo= document.createElement("span");
     nombreArticulo.innerText=producto.nombre;
