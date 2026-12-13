@@ -18,39 +18,72 @@ let seleccion = {
 let catalogo = document.getElementById("catalogo");
 let resumen = document.getElementById("resumen");
 
-function cambiarCantidad(event, productoId)
+function cambiarCantidad(event, producto) 
 {
-    if(event.value === "mas")
+    if (event.currentTarget.value === "mas") 
     {
-        productoId.stock--;
-        
-        for(let i = 1;i <= seleccion.lenght--;i++)
-        if(productoId === seleccion[i].key)
-        {
-            seleccion[i].value++;
-        }
-    }
-    else if(event.value === "menos")
-    {
-        productoId.stock++;
 
-        for(let i = 1;i <= seleccion.lenght--;i++)
-        if(productoId === seleccion[i].key)
+        if (seleccion[producto.id] < producto.stock) 
         {
-            seleccion[i].value--;
+            seleccion[producto.id]++;
+        } 
+        else 
+        {
+            alert("No se pueden añadir más productos");
+        }
+
+    } 
+    else if (event.currentTarget.value === "menos") 
+    {
+        if (seleccion[producto.id] > 0) 
+        {
+            seleccion[producto.id]--;
         }
     }
-    else
-    {
-        alert("No se pueden añadir mas productos");
-    }
+
+    actualizarCatalogo();
+    actualizarResumen();
 }
 
 
-for(let producto of productos)
+function actualizarCatalogo() 
 {
-    let cartaCatalogo = crearProductCard(producto.nombre, producto.imagen, producto.precio, producto.stock, cambiarCantidad);
+    catalogo.innerHTML = "";
 
-    catalogo.appendChild(cartaCatalogo);
+    for (let producto of productos) {
+
+        let cartaCatalogo = crearProductCard(
+            producto.id,
+            producto.nombre,
+            producto.imagen,
+            producto.precio,
+            seleccion[producto.id],
+            (event) => cambiarCantidad(event, producto)
+        );
+
+        catalogo.appendChild(cartaCatalogo);
+    }
 }
 
+function actualizarResumen() 
+{
+    resumen.innerHTML = "";
+
+    let panelResumen = crearOrderSummary(productos, seleccion, vaciarCarrito);
+
+    resumen.appendChild(panelResumen);
+}
+
+function vaciarCarrito() 
+{
+    for (let producto of productos) 
+    {
+        seleccion[producto.id] = 0;
+    }
+
+    actualizarCatalogo();
+    actualizarResumen();
+}
+
+actualizarCatalogo();
+actualizarResumen();

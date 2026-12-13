@@ -1,5 +1,5 @@
 // Firma esperada:
-export function crearProductCard(nombreProducto,imagen,precio,cantidadActual, onCambiarCantidad) {
+export function crearProductCard(productoId, nombreProducto, imagen, precio, cantidadActual, onCambiarCantidad) {
   let card = document.createElement("article");
   card.className = "product-card";
   card.id="card",nombreProducto;
@@ -11,17 +11,20 @@ export function crearProductCard(nombreProducto,imagen,precio,cantidadActual, on
   image.alt=nombreProducto;
   image.id="imagen",nombreProducto;
   let spanPrecio = document.createElement("span");
-  spanPrecio.innerText = precio;
+  spanPrecio.innerText = precio + " €";
   spanPrecio.id="spanPrecio",nombreProducto;
   const spanCantidad = document.createElement("span");
   spanCantidad.textContent = cantidadActual;
   spanCantidad.id="spanCantidad",nombreProducto;
-  let btnMas= document.createElement("button");
-  btnMas.id="btnMas",nombreProducto;
-  btnMas.value="mas";
+  let btnMas = document.createElement("button");
+  btnMas.id = "btnMas-" + productoId;
+  btnMas.value = "mas";
+  btnMas.textContent = "+";
+
   let btnMenos = document.createElement("button");
-  btnMas.id="btnMenos",nombreProducto;
-  btnMenos.value="menos";
+  btnMenos.id = "btnMenos-" + productoId;
+  btnMenos.value = "menos";
+  btnMenos.textContent = "-";
   // ... creación de nodos internos y eventos ...
   // Al pulsar "+" o "-", el componente NO modifica los datos por su cuenta;
   // avisa hacia arriba llamando al callback:
