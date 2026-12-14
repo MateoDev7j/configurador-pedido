@@ -1,10 +1,11 @@
 export function crearOrderSummary(productos, onVaciarCarrito) {
   const panel = document.createElement("div");
   panel.className = "order-summary";
-  for(producto of productos){
+
+  for (const producto of productos) {
     const divProducto = document.createElement("div");
     
-    const nombreArticulo=document.createElement("span");
+    const nombreArticulo = document.createElement("span");
     nombreArticulo.innerText = producto.nombre;
     
     const precioArticulo = document.createElement("span");
