@@ -1,37 +1,31 @@
-export function crearProductCard(nombreProducto, imagen, precio, cantidadActual, onCambiarCantidad) {
-  const card = document.createElement("article");
-  card.className = "product-card";
-  card.id = `card-${nombreProducto}`;
+export function crearProductCard(producto, cambiarCantidad) {
+  const tarjeta = document.createElement("article");
+  tarjeta.className = "product-card";
 
-  const nombreProd = document.createElement("h2");
-  nombreProd.innerText = nombreProducto;
-  nombreProd.id = `titulo-${nombreProducto}`;
+  const nombre = document.createElement("h2");
+  nombre.textContent = producto.nombre;
 
-  const image = document.createElement("img");
-  image.src = imagen;
-  image.alt = nombreProducto;
-  image.id = `imagen-${nombreProducto}`;
+  const icono = document.createElement("span");
+  icono.className = "product-icon";
+  icono.textContent = producto.icono;
+  icono.setAttribute("aria-hidden", "true");
 
-  const spanPrecio = document.createElement("span");
-  spanPrecio.innerText = `${precio}€`;
-  spanPrecio.id = `spanPrecio-${nombreProducto}`;
+  const precio = document.createElement("p");
+  precio.textContent = producto.precio + " €";
 
-  const spanCantidad = document.createElement("span");
-  spanCantidad.innerText = cantidadActual;
-  spanCantidad.id = `spanCantidad-${nombreProducto}`;
+  const cantidad = document.createElement("p");
+  cantidad.textContent = "Cantidad: " + producto.cantidad + " de " + producto.stock;
 
-  const btnMas = document.createElement("button");
-  btnMas.id = `btnMas-${nombreProducto}`;
-  btnMas.innerText = "+";
+  const botonMas = document.createElement("button");
+  botonMas.textContent = "+";
+  botonMas.disabled = producto.cantidad === producto.stock;
+  botonMas.addEventListener("click", () => cambiarCantidad(producto, 1));
 
-  const btnMenos = document.createElement("button");
-  btnMenos.id = `btnMenos-${nombreProducto}`;
-  btnMenos.innerText = "-";
+  const botonMenos = document.createElement("button");
+  botonMenos.textContent = "−";
+  botonMenos.disabled = producto.cantidad === 0;
+  botonMenos.addEventListener("click", () => cambiarCantidad(producto, -1));
 
-  btnMas.addEventListener("click", () => onCambiarCantidad(cantidadActual + 1));
-  btnMenos.addEventListener("click", () => onCambiarCantidad(cantidadActual - 1));
-
-  card.append(nombreProd, image, spanPrecio, spanCantidad, btnMas, btnMenos);
-
-  return card;
+  tarjeta.append(nombre, icono, precio, cantidad, botonMas, botonMenos);
+  return tarjeta;
 }

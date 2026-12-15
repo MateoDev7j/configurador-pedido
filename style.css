@@ -24,10 +24,8 @@ body{
     border-radius: 0.75rem;
 }
 
-.product-card img {
-    width: 100%;
-    height: 140px;
-    object-fit: contain;
+.product-icon {
+    font-size: 4rem;
 }
 
 .order-summary {
@@ -60,4 +58,8 @@ button:hover {
 h1 {
     text-align: center;
     margin-top: 20px;
+}
+button:disabled {
+    opacity: 0.5;
+    cursor: default;
 }
