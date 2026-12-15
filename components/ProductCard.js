@@ -1,7 +1,6 @@
-export function crearProductCard(nombreProducto, imagen, precio, cantidadActual, onCambiarCantidad) {
-  const card = document.createElement("article");
-  card.className = "product-card";
-  card.id = `card-${nombreProducto}`;
+export function crearProductCard(producto, cambiarCantidad) {
+  const tarjeta = document.createElement("article");
+  tarjeta.className = "product-card";
 
   const nombre = document.createElement("h2");
   nombre.textContent = producto.nombre;
