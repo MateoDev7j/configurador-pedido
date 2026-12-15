@@ -1,4 +1,4 @@
-export function crearProductCard(nombreProducto, imagen, precio, cantidadActual, onCambiarCantidad) {
+export function crearProductCard(nombreProducto, precio, imagen, cantidadActual, onCambiarCantidad) {
   const card = document.createElement("article");
   card.className = "product-card";
   card.id = `card-${nombreProducto}`;

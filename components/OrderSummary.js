@@ -13,6 +13,7 @@ export function crearOrderSummary(productos, onVaciarCarrito) {
     
     divProducto.append(nombreArticulo, precioArticulo);
     panel.appendChild(divProducto);
+    
   }
 
   const total = productos.reduce((acumulador, elemento) => acumulador + elemento.precio, 0);
